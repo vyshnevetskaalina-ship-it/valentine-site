@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Валентинка 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: #ffd6e7;
+    font-family: 'Pacifico', cursive;
+    text-align: center;
+}
+
+/* Контейнер */
+.container {
+    background: white;
+    padding: 50px;
+    border-radius: 30px;
+    box-shadow: 0 0 30px rgba(0,0,0,0.2);
+    position: relative;
+    z-index: 2;
+}
+
+h1 {
+    font-size: 34px;
+    color: #ff2e88;
+    margin-bottom: 30px;
+}
+
+/* Кнопки */
+button {
+    font-size: 22px;
+    padding: 15px 35px;
+    margin: 15px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: 'Pacifico', cursive;
+}
+
+#yes {
+    background: #ff4da6;
+    color: white;
+    transition: transform 0.3s;
+}
+
+#no {
+    background: #eee;
+    position: relative;
+    transition: transform 0.08s linear;
+}
+
+/* Собачки 🐶 */
+.dog {
+    position: absolute;
+    width: 140px;
+    z-index: 1;
+}
+.dog.left { left: 20px; bottom: 20px; }
+.dog.right { right: 20px; bottom: 20px; }
+
+/* Сердечки */
+.heart {
+    position: fixed;
+    top: -10px;
+    font-size: 20px;
+    animation: fall linear infinite;
+    z-index: 0;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh);
+    }
+}
+
+/* Конфеті */
+.confetti {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    top: 50%;
+    left: 50%;
+    opacity: 0.9;
+    z-index: 3;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Милі собачки 🐶 -->
+<img class="dog left" src="https://cdn-icons-png.flaticon.com/512/616/616408.png">
+<img class="dog right" src="https://cdn-icons-png.flaticon.com/512/616/616408.png">
+
+<div class="container" id="questionBlock">
+    <h1>Владочка, ты станешь моей валентинкой? 💖</h1>
+    <button id="yes">Да🥰</button>
+    <button id="no">Нет😈</button>
+</div>
+
+<!-- Лише м'який сумний звук для "Нет" -->
+<audio id="noSound" src="https://www.soundjay.com/human/sounds/sigh-1.mp3"></audio>
+
+<script>
+let yesSize = 1;
+const yesBtn = document.getElementById("yes");
+const noBtn = document.getElementById("no");
+const noSound = document.getElementById("noSound");
+const questionBlock = document.getElementById("questionBlock");
+
+/* Кнопка "Нет" тікає різкіше і трохи далі */
+noBtn.addEventListener("mouseover", () => {
+    const offsetX = (Math.random() - 0.5) * 160;
+    const offsetY = (Math.random() - 0.5) * 120;
+    noBtn.style.transform = `translate(${offsetX}px, ${offsetY}px)`;
+});
+
+/* Якщо натиснули "Нет" */
+noBtn.addEventListener("click", () => {
+    noSound.play();
+    yesSize += 0.25;
+    yesBtn.style.transform = `scale(${yesSize})`;
+});
+
+/* Натиснули "Да" — без звуку */
+yesBtn.addEventListener("click", () => {
+    explodeConfetti();
+
+    questionBlock.style.display = "none";
+
+    const loveText = document.createElement("div");
+    loveText.innerHTML = `
+        <h1 style="font-size:42px; color:#ff2e88;">
+            УРААА 💖<br>
+            Я ТЕБЯ ОЧЕНЬ СИЛЬНО ЛЮБЛЮ 🥹💘<br>
+            Ты — самая лучшая валентинка в мире 💕
+        </h1>
+    `;
+    loveText.style.position = "absolute";
+    loveText.style.top = "50%";
+    loveText.style.left = "50%";
+    loveText.style.transform = "translate(-50%, -50%)";
+    document.body.appendChild(loveText);
+});
+
+/* Падаючі сердечки */
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💗";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 5000);
+}
+setInterval(createHeart, 300);
+
+/* Конфеті вибух */
+function explodeConfetti() {
+    for (let i = 0; i < 90; i++) {
+        const conf = document.createElement("div");
+        conf.classList.add("confetti");
+        conf.style.background = `hsl(${Math.random()*360}, 100%, 60%)`;
+        document.body.appendChild(conf);
+
+        const angle = Math.random() * 2 * Math.PI;
+        const distance = Math.random() * 300;
+
+        conf.animate([
+            { transform: "translate(-50%, -50%)" },
+            { transform: `translate(${Math.cos(angle)*distance}px, ${Math.sin(angle)*distance}px)` }
+        ], {
+            duration: 1000,
+            easing: "ease-out"
+        });
+
+        setTimeout(() => conf.remove(), 1000);
+    }
+}
+</script>
+
+</body>
+</html>
